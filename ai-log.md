@@ -4,12 +4,13 @@
 
 | Lần | Lời giao (chép nguyên văn) | Agent trả về gì | Bạn kiểm thế nào |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `Giao agent liệt kê đường API và trường hợp chưa có test; chọn ít nhất ba, giao viết test cho hành vi hiện tại, commit.` | Liệt kê toàn bộ 6 đường API (`GET /api/health`, `GET /api/rooms`, `GET /api/bookings`, `POST /api/bookings`, `PATCH/POST /api/bookings/:id/cancel`, `PATCH /api/bookings/:id/reschedule`) cùng đường `/api/*` không khớp và tĩnh. Chọn 8 trường hợp chưa có test, tạo [bookings.characterization.test.js](./tests/bookings.characterization.test.js), chạy pass 35/35 test và commit riêng `3e0f91d` trước khi refactor. Ghi lại 9 hành vi lạ trong API nhưng không sửa. | Xem `git log` xác nhận commit test đứng trước commit refactor; đối chiếu kết quả chạy lệnh trong [01-tests-baseline.txt](./evidence/01-tests-baseline.txt) (27/27) và [02-tests-after-adding-tests.txt](./evidence/02-tests-after-adding-tests.txt) (35/35). |
+| 2 | `Giao tách các đường về lịch sang server/bookings.js.` | Tạo [server/bookings.js](./server/bookings.js) export hàm `handleBookingRoutes(request, response, url, send)` chứa toàn bộ 4 đường API về lịch; rút gọn [server/index.js](./server/index.js) để gọi hàm này và giữ phần tĩnh, `/api/health`, `/api/rooms`. Commit riêng `47bc45e`. | Chạy `npm test` (lưu tại [03-tests-after-refactor.txt](./evidence/03-tests-after-refactor.txt)): vẫn 35/35 pass. Chạy `git diff HEAD~1 HEAD -- tests/` và `git show --stat HEAD` (lưu tại [04-git-diff-refactor.txt](./evidence/04-git-diff-refactor.txt)): xác nhận chỉ có 2 file `server/bookings.js` và `server/index.js` đổi, `tests/` không đổi dòng nào. |
+| 3 | `So số test trước và sau, đọc danh sách file đổi.` | Tổng hợp bảng so sánh số test (27 → 35 → 35, 0 fail) và danh sách file đổi trong [answers.md](./answers.md) kèm tệp log đối chiếu. | Đối chiếu trực tiếp các con số cuối cùng của `node --test` ở 3 tệp log trong `evidence/` và output `git diff --stat d3d3a21 HEAD`. |
+| 4 | `Mở web: đặt, hủy một lịch, hủy một chuỗi lặp.` | Chạy `npm run server` (cổng `5191`) và `npm run dev` (cổng `5190`), mở trình duyệt thực hiện đủ 8 bước: đặt lịch đơn, đặt chuỗi lặp 3 tuần, hủy lịch đơn qua hộp thoại xác nhận, hủy chuỗi lặp bằng `"Hủy các buổi còn lại"`, tải lại trang kiểm tra lưu CSDL, và kiểm tra `Phòng họp` mở lại khung giờ đã hủy. Lưu báo cáo và video vào `evidence/`. | Xem báo cáo [05-browser-verification.md](./evidence/05-browser-verification.md), video [browser-verification.mp4](./evidence/browser-verification.mp4) và kiểm tra trực tiếp JSON từ API sau thao tác trong [06-api-after-ui-test.txt](./evidence/06-api-after-ui-test.txt) (xác nhận `status: "cancelled"` cho đúng các bản ghi và `bookedSlots: []` ở Phòng Sen ngày `2027-04-05`). |
 
 ## 2. Một chỗ agent làm lệch hoặc làm thiếu
 
-- Lệch gì:
-- Phát hiện bằng cách nào:
-- Đã xử lý và kiểm lại ra sao:
-
-Không thấy chỗ lệch thì ghi rõ đã kiểm những gì và thấy gì.
+- **Lệch/thiếu gì:** Khi kiểm tra trên trình duyệt, công cụ tự động (`fill_form`) ghi đè giá trị DOM của `<input type="date">` và `<input type="time">` nhưng không kích hoạt cập nhật nhãn overlay `DD/MM/YYYY` trên giao diện; ngoài ra console trình duyệt có báo `GET /favicon.ico 404` và gợi ý thiếu `id`/`name` ở 4 form field.
+- **Phát hiện bằng cách nào:** Đọc báo cáo bước kiểm tra giao diện và console log từ subagent trình duyệt (`Booking Web UI Verifier`).
+- **Đã xử lý và kiểm lại ra sao:** Không sửa code UI hay server (vì yêu cầu bài chỉ tách `server/bookings.js`, không sửa lỗi ngoài phạm vi). Subagent chuyển sang thao tác trực tiếp bằng date picker gốc và bàn phím cho ô giờ/ngày, xác nhận giao diện cập nhật đúng `05/04/2027`, `12/04/2027` và lưu đúng vào SQLite qua kiểm tra reload trang + snapshot API [06-api-after-ui-test.txt](./evidence/06-api-after-ui-test.txt). Lỗi `favicon.ico 404` và cảnh báo `id`/`name` được ghi lại trong mục hành vi lạ của [answers.md](./answers.md).

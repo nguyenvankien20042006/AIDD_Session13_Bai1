@@ -1,0 +1,24 @@
+﻿=== GIT LOG ===
+47bc45e refactor: extract booking API routes into server/bookings.js
+3e0f91d test: add characterization tests for untested booking API paths
+d3d3a21 chore: starting point
+
+=== GIT SHOW --STAT HEAD (refactor commit) ===
+commit 47bc45e3de18f68d1b365428dcc733a49efbe454
+Author: Nguyễn Văn Kiên <vankien.200406@gmail.com>
+Date:   Wed Dec 30 10:17:27 2026 +0700
+
+    refactor: extract booking API routes into server/bookings.js
+
+ server/bookings.js | 239 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ server/index.js    | 205 +--------------------------------------------
+ 2 files changed, 242 insertions(+), 202 deletions(-)
+
+=== DIFF IN tests/ DURING REFACTOR ===
+(no changes in tests/)
+
+=== FULL CHANGED FILES SINCE STARTING POINT ===
+ server/bookings.js                      | 239 ++++++++++++++++++++++
+ server/index.js                         | 205 +------------------
+ tests/bookings.characterization.test.js | 346 ++++++++++++++++++++++++++++++++
+ 3 files changed, 588 insertions(+), 202 deletions(-)

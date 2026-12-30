@@ -1,0 +1,137 @@
+﻿=== GET /api/bookings?owner=Nam (sau khi dat, huy don, huy chuoi lap tren web) ===
+[
+    {
+        "id":  1,
+        "roomId":  1,
+        "roomName":  "Phòng Sen",
+        "owner":  "Nam",
+        "title":  "Họp nhóm tuần",
+        "date":  "2027-03-15",
+        "startTime":  "09:00",
+        "endTime":  "10:00",
+        "status":  "booked",
+        "seriesId":  null
+    },
+    {
+        "id":  2,
+        "roomId":  3,
+        "roomName":  "Phòng Mai",
+        "owner":  "Nam",
+        "title":  "Demo cho khách",
+        "date":  "2027-03-16",
+        "startTime":  "14:00",
+        "endTime":  "15:30",
+        "status":  "booked",
+        "seriesId":  null
+    },
+    {
+        "id":  4,
+        "roomId":  1,
+        "roomName":  "Phòng Sen",
+        "owner":  "Nam",
+        "title":  "Hop test don",
+        "date":  "2027-04-05",
+        "startTime":  "09:00",
+        "endTime":  "10:00",
+        "status":  "cancelled",
+        "seriesId":  null
+    },
+    {
+        "id":  5,
+        "roomId":  2,
+        "roomName":  "Phòng Trúc",
+        "owner":  "Nam",
+        "title":  "Hop chuoi lap",
+        "date":  "2027-04-12",
+        "startTime":  "14:00",
+        "endTime":  "15:00",
+        "status":  "cancelled",
+        "seriesId":  "f2649d37-596a-432e-acc4-e1a1888485cb"
+    },
+    {
+        "id":  6,
+        "roomId":  2,
+        "roomName":  "Phòng Trúc",
+        "owner":  "Nam",
+        "title":  "Hop chuoi lap",
+        "date":  "2027-04-19",
+        "startTime":  "14:00",
+        "endTime":  "15:00",
+        "status":  "cancelled",
+        "seriesId":  "f2649d37-596a-432e-acc4-e1a1888485cb"
+    },
+    {
+        "id":  7,
+        "roomId":  2,
+        "roomName":  "Phòng Trúc",
+        "owner":  "Nam",
+        "title":  "Hop chuoi lap",
+        "date":  "2027-04-26",
+        "startTime":  "14:00",
+        "endTime":  "15:00",
+        "status":  "cancelled",
+        "seriesId":  "f2649d37-596a-432e-acc4-e1a1888485cb"
+    }
+]
+
+=== GET /api/rooms?date=2027-04-05 (Phong Sen da trong sau khi huy) ===
+[
+    {
+        "id":  1,
+        "name":  "Phòng Sen",
+        "capacity":  6,
+        "bookedSlots":  [
+
+                        ]
+    },
+    {
+        "id":  2,
+        "name":  "Phòng Trúc",
+        "capacity":  10,
+        "bookedSlots":  [
+
+                        ]
+    },
+    {
+        "id":  3,
+        "name":  "Phòng Mai",
+        "capacity":  20,
+        "bookedSlots":  [
+
+                        ]
+    }
+]
+
+=== GET /api/rooms?date=2027-03-15 (du lieu mau con nguyen) ===
+[
+    {
+        "id":  1,
+        "name":  "Phòng Sen",
+        "capacity":  6,
+        "bookedSlots":  [
+                            {
+                                "startTime":  "09:00",
+                                "endTime":  "10:00"
+                            }
+                        ]
+    },
+    {
+        "id":  2,
+        "name":  "Phòng Trúc",
+        "capacity":  10,
+        "bookedSlots":  [
+                            {
+                                "startTime":  "13:30",
+                                "endTime":  "14:30"
+                            }
+                        ]
+    },
+    {
+        "id":  3,
+        "name":  "Phòng Mai",
+        "capacity":  20,
+        "bookedSlots":  [
+
+                        ]
+    }
+]
